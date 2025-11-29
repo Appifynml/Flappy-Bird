@@ -6,10 +6,10 @@ import os
 WIDTH, HEIGHT = (1000, 500)
 WIN = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Flappy Brid!!!")
-pygame.display.set_icon(pygame.image.load(os.path.join("C:\\Users\\Pawan Kumar\\Documents\\Programming Files\\Python\\imgs\\icon.png")))
+pygame.display.set_icon(pygame.image.load(os.path.join("imgs\\icon.png")))
 
-BG = pygame.image.load(os.path.join("C:\\Users\\Pawan Kumar\\Documents\\Programming Files\\Python\\imgs\\bg.png"))
-BASE = pygame.image.load(os.path.join("C:\\Users\\Pawan Kumar\\Documents\\Programming Files\\Python\\imgs\\base.png"))
+BG = pygame.image.load(os.path.join("imgs\\bg.png"))
+BASE = pygame.image.load(os.path.join("imgs\\base.png"))
 
 class Pipe:
     def __init__(self, x):
@@ -18,7 +18,7 @@ class Pipe:
         self.bottom = 0
         self.passed = False
         self.y = random.randrange(-290, -10)
-        self.lower_pipe = pygame.image.load(os.path.join("C:\\Users\\Pawan Kumar\\Documents\\Programming Files\\Python\\imgs\\pipe.png"))
+        self.lower_pipe = pygame.image.load(os.path.join("imgs\\pipe.png"))
         self.upper_pipe = pygame.transform.rotate(self.lower_pipe, 180)
         self.image = [self.upper_pipe, self.lower_pipe]
         self.bottom = self.y + 430
@@ -62,7 +62,7 @@ class Bird:
         self.passed = True
         self.window = window
         for i in range(1, 4):
-            img = pygame.image.load(os.path.join(f"C:\\Users\\Pawan Kumar\\Documents\\Programming Files\\Python\\imgs\\bird{i}.png"))
+            img = pygame.image.load(os.path.join(f"imgs\\bird{i}.png"))
             self.images = img
             self.image.append(self.images)
 
@@ -188,4 +188,5 @@ def main():
         pygame.display.update()
 
 if __name__ == "__main__":
+
     main()
